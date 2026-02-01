@@ -18,33 +18,57 @@ Building energy code compliance checker for Canadian buildings. Check your desig
 
 ## Quick Start
 
-### Frontend
+### Automated Setup (Recommended)
 
+```bash
+# Run the setup script
+./scripts/setup.sh
+
+# Start both servers (in separate terminals)
+./scripts/dev.sh
+```
+
+### Manual Setup
+
+**Frontend:**
 ```bash
 npm install
 npm run dev
+# Opens at http://localhost:3000
 ```
 
-### Backend
-
+**Backend:**
 ```bash
 cd backend
 pip install -r requirements.txt
 uvicorn main:app --reload
+# Opens at http://localhost:8000
+# API docs at http://localhost:8000/docs
 ```
+
+### Environment Variables
+
+Copy the example environment file:
+```bash
+cp .env.example .env
+```
+
+For local development, the defaults work out of the box.
 
 ## Deployment
 
-### Vercel (Frontend)
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
 
-1. Connect your GitHub repository
-2. Set environment variable: `NEXT_PUBLIC_API_URL`
-3. Deploy
+### Quick Deploy
 
-### Render (Backend)
+**Render (Backend):**
+1. Connect your GitHub repository to [Render](https://render.com)
+2. Use the `render.yaml` blueprint (auto-detected)
+3. Deploy → Note your API URL
 
-1. Connect your GitHub repository
-2. Use the `render.yaml` blueprint
+**Vercel (Frontend):**
+1. Connect your GitHub repository to [Vercel](https://vercel.com)
+2. Add environment variable: `NEXT_PUBLIC_API_URL` = your Render URL
 3. Deploy
 
 ## API Endpoints
